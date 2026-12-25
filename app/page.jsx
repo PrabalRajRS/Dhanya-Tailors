@@ -32,12 +32,11 @@ function Neckline() {
 }
 
 export default function Home() {
-  const mapQuery = encodeURIComponent(`${shop.street}, ${shop.city}, ${shop.state} ${shop.pin}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
     name: shop.name,
-    url: shop.url,
+    url: shop.websiteUrl,
     telephone: shop.phone,
     address: { "@type": "PostalAddress", streetAddress: shop.street, addressLocality: shop.city, addressRegion: shop.state, postalCode: shop.pin, addressCountry: "IN" },
     makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name } })),
@@ -122,14 +121,17 @@ export default function Home() {
           <a className="btn btn-primary" href={`tel:${shop.phone.replace(/\s/g, "")}`}>Call {shop.phone} <span aria-hidden="true">↗</span></a>
           <div className="location-map">
             <iframe
-              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7833.283058097141!2d76.92583516158784!3d10.990406941005835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859000353af53%3A0x310800fea7b87883!2sShree%20Dhanya%20Tailors!5e0!3m2!1sen!2sin!4v1798195833817!5m2!1sen!2sin"
               title={`Map showing ${shop.name} in ${shop.city}`}
+              width={600}
+              height={450}
+              style={{ border: 0 }}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           </div>
-          <a className="map-link" href={shop.url} target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+          <a className="map-link" href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
         </div>
         <p className="footer-note">© {new Date().getFullYear()} {shop.name}. Crafted with care.</p>
       </footer>

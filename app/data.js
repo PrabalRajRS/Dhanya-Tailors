@@ -1,10 +1,11 @@
 // Edit your shop details here. Replace every sample value before going live.
 export const shop = {
   name: "Dhanya Tailors",
-  url: "https://maps.app.goo.gl/DSXeA7V6uPWpqEmU6",
+  websiteUrl: "https://dhanya-tailors.vercel.app",
+  mapsUrl: "https://www.google.com/maps?cid=3533075001407731843",
   phone: "+91 9566625102",
   whatsapp: "9566625102",
-  street: "Bharathi road, Telungupalayampudur Road",
+  street: "Shree Dhanya Designers, Bharathi road, Telungupalayampudur Road",
   city: "Coimbatore",
   state: "Tamil Nadu",
   pin: "641026",

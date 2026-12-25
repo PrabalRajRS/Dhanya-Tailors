@@ -1,4 +1,4 @@
 import { shop } from "./data";
 export default function sitemap() {
-  return [{ url: shop.url }];
+  return [{ url: shop.websiteUrl }];
 }

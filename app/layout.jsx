@@ -9,7 +9,7 @@ const title = `${shop.name} | Designer Blouse & Aari Work Tailor in ${shop.city}
 const description = `Ladies tailor in ${shop.city} for designer blouses, aari work, chudidhars, school uniforms, pinafores and alterations.`;
 
 export const metadata = {
-  metadataBase: new URL(shop.url),
+  metadataBase: new URL(shop.websiteUrl),
   title,
   description,
   alternates: { canonical: "/" },
