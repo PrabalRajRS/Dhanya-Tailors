@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ServicePicker from "./ServicePicker";
 import { shop, services } from "./data";
 
@@ -31,6 +32,7 @@ function Neckline() {
 }
 
 export default function Home() {
+  const mapQuery = encodeURIComponent(`${shop.street}, ${shop.city}, ${shop.state} ${shop.pin}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
@@ -45,7 +47,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="nav">
         <a className="brand" href="#" aria-label={`${shop.name} home`}>
-          <span className="brand-mark" aria-hidden="true">D</span>
+          <Image className="brand-logo" src="/dhanya-tailors-logo.svg" width={44} height={44} alt="" priority />
           <span>{shop.name}</span>
         </a>
         <nav aria-label="Main navigation">
@@ -118,6 +120,16 @@ export default function Home() {
             <p>{shop.hours}</p>
           </div>
           <a className="btn btn-primary" href={`tel:${shop.phone.replace(/\s/g, "")}`}>Call {shop.phone} <span aria-hidden="true">↗</span></a>
+          <div className="location-map">
+            <iframe
+              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              title={`Map showing ${shop.name} in ${shop.city}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+          <a className="map-link" href={shop.url} target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
         </div>
         <p className="footer-note">© {new Date().getFullYear()} {shop.name}. Crafted with care.</p>
       </footer>
